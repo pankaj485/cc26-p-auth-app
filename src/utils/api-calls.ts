@@ -7,7 +7,7 @@ const apiPostRequest = async ({ URL, payload }: Payload) => {
   try {
     const response = await fetch(URL, {
       method: "POST",
-      body: JSON.stringify(payload),
+      body: payload,
       headers: {
         "Content-Type": "application/json",
       },

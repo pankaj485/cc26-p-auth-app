@@ -7,16 +7,19 @@ const inputClass =
 
 const labelClass = "text-sm font-medium text-neutral-600";
 
+const ROLES = ["ADMIN", "USER"];
+type Role = (typeof ROLES)[number];
+
 const Register = () => {
-  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [role, setRole] = useState<Role>("USER");
 
   const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
 
-    const payload = { name, email, password, confirmPassword };
+    const payload = { username, email, password, role };
 
     const response = await apiPostRequest({
       URL: "https://api.freeapi.app/api/v1/users/register",
@@ -40,13 +43,13 @@ const Register = () => {
         className="bg-white rounded-lg shadow-sm border border-neutral-200 p-6 flex flex-col gap-5"
       >
         <div className="flex flex-col gap-1.5">
-          <label className={labelClass}>Full name</label>
+          <label className={labelClass}>Username</label>
           <input
             type="text"
-            placeholder="John Doe"
+            placeholder="pank1"
             className={inputClass}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
           />
         </div>
 
@@ -54,7 +57,7 @@ const Register = () => {
           <label className={labelClass}>Email</label>
           <input
             type="email"
-            placeholder="john@example.com"
+            placeholder="pank@test.com"
             className={inputClass}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -65,7 +68,7 @@ const Register = () => {
           <label className={labelClass}>Password</label>
           <input
             type="password"
-            placeholder="*********"
+            placeholder="********"
             className={inputClass}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -73,14 +76,18 @@ const Register = () => {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className={labelClass}>Confirm password</label>
-          <input
-            type="password"
-            placeholder="*********"
+          <label className={labelClass}>Role</label>
+          <select
             className={inputClass}
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-          />
+            value={role}
+            onChange={(e) => setRole(e.target.value as Role)}
+          >
+            {ROLES.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </select>
         </div>
 
         <button
@@ -91,8 +98,7 @@ const Register = () => {
         </button>
 
         <p className="text-sm text-center text-neutral-400">
-          <span>Already have an account?</span>
-
+          <span>Already have an account? </span>
           <Link to="/login" className="text-primary font-medium">
             Login
           </Link>
