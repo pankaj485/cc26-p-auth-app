@@ -1,75 +1,58 @@
-# React + TypeScript + Vite
+# Authentication App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript authentication app that integrates with the [FreeAPI](https://freeapi.app) user endpoints to handle registration, login, and profile viewing.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User registration and login via FreeAPI
+- JWT-based auth with access and refresh tokens persisted in `localStorage`
+- Protected and public route guards
+- Profile page displaying user data (avatar, username, email, role)
+- Toast notifications via SweetAlert2
+- Fully typed with TypeScript
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **React 19** with React Compiler enabled
+- **TypeScript**
+- **Vite 8**
+- **React Router v7**
+- **Tailwind CSS v4**
+- **SweetAlert2**
 
-Note: This will impact Vite dev & build performances.
+## Routes
 
-## Expanding the ESLint configuration
+| Path        | Access    | Description              |
+|-------------|-----------|--------------------------|
+| `/register` | Public    | Create a new account     |
+| `/login`    | Public    | Log in to existing account |
+| `/profile`  | Protected | View authenticated user profile |
+| `*`         | —         | Redirects to `/login`    |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── Layout.tsx       # Shared layout with Navbar and Footer
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── Login.tsx
+│   ├── Register.tsx
+│   └── Profile.tsx
+├── context/
+│   └── AuthContext.tsx  # Auth state, login/logout, localStorage persistence
+├── utils/
+│   ├── api-calls.ts     # Fetch wrappers for GET and POST requests
+│   └── toast-message.ts # SweetAlert2 toast helper
+└── main.tsx             # App entry, routing, route guards
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev
 ```
+
+The app connects to `https://api.freeapi.app/api/v1/users` — no local backend required.
