@@ -1,22 +1,44 @@
-type Payload = {
+type PostOptions = {
   URL: string;
-  payload: string;
+  payload?: string;
+  token?: string;
 };
 
-const apiPostRequest = async ({ URL, payload }: Payload) => {
+type GetOptions = {
+  URL: string;
+  token?: string;
+};
+
+const apiPostRequest = async ({ URL, payload, token }: PostOptions) => {
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
     const response = await fetch(URL, {
       method: "POST",
       body: payload,
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
     });
 
     return response;
-  } catch (error) {
+  } catch {
     return null;
   }
 };
 
-export { apiPostRequest };
+const apiGetRequest = async ({ URL, token }: GetOptions) => {
+  try {
+    const headers: Record<string, string> = {};
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
+    const response = await fetch(URL, { method: "GET", headers });
+
+    return response;
+  } catch {
+    return null;
+  }
+};
+
+export { apiPostRequest, apiGetRequest };

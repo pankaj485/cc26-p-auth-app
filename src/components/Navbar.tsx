@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
+import { apiPostRequest } from "../utils/api-calls";
 
 const Navbar = () => {
   const { auth, logout } = useAuth();
@@ -12,7 +13,11 @@ const Navbar = () => {
         : "text-neutral-600 hover:bg-neutral-100"
     }`;
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await apiPostRequest({
+      URL: "https://api.freeapi.app/api/v1/users/logout",
+      token: auth?.accessToken,
+    });
     logout();
     navigate("/login");
   };

@@ -1,8 +1,56 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
+import type { User } from "../context/AuthContext";
+import { apiGetRequest } from "../utils/api-calls";
+import { generateToastMesage } from "../utils/toast-message";
 
 const Profile = () => {
-  const { auth } = useAuth();
-  const user = auth!.user;
+  const { auth, logout } = useAuth();
+  const navigate = useNavigate();
+  const [user, setUser] = useState<User>(auth!.user);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      const res = await apiGetRequest({
+        URL: "https://api.freeapi.app/api/v1/users/current-user",
+        token: auth!.accessToken,
+      });
+
+      if (res === null) {
+        setLoading(false);
+        return;
+      }
+
+      const response: {
+        statusCode: number;
+        data: User;
+        message: string;
+        success: boolean;
+      } = await res.json();
+
+      if (response.statusCode === 401 || !response.success) {
+        generateToastMesage({
+          icon: "error",
+          title: "Error",
+          message:
+            response.statusCode === 401
+              ? "Invalid user details. Please try loggin in again"
+              : "Something went wrong while getting user data. Please login again",
+        });
+
+        logout();
+        navigate("/login");
+        return;
+      }
+
+      setUser(response.data);
+      setLoading(false);
+    };
+
+    fetchCurrentUser();
+  }, []);
 
   const memberSince = new Date(user.createdAt).toLocaleDateString("en-US", {
     month: "long",
@@ -10,6 +58,14 @@ const Profile = () => {
   });
 
   const initial = user.username.charAt(0).toUpperCase();
+
+  if (loading) {
+    return (
+      <div className="max-w-lg mx-auto">
+        <p className="text-neutral-400 text-sm">Loading profile...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-lg mx-auto">

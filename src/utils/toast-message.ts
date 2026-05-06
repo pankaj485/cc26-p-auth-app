@@ -10,7 +10,7 @@ type Paylod = {
 const generateToastMesage = ({ icon, title, message }: Paylod) => {
   return Swal.fire({
     title: title,
-    timer: 1000,
+    timer: 1500,
     toast: true,
     position: "top-right",
     showConfirmButton: false,
