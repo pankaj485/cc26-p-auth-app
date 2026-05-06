@@ -29,9 +29,6 @@ const Navbar = () => {
         <div className="flex items-center gap-1">
           {auth ? (
             <>
-              <NavLink to="/profile" className={navLinkClass}>
-                Profile
-              </NavLink>
               <button
                 onClick={handleLogout}
                 className="px-4 py-2 rounded-lg text-sm font-medium text-danger hover:bg-danger-light transition-colors"
