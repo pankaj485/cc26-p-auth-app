@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, Router } from "react-router";
 import { apiPostRequest } from "../utils/api-calls";
+import Swal from "sweetalert2";
+import { generateToastMesage } from "../utils/toast-message";
 
 const inputClass =
   "w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent";
@@ -21,13 +23,44 @@ const Register = () => {
 
     const payload = { username, email, password, role };
 
-    const response = await apiPostRequest({
+    const res = await apiPostRequest({
       URL: "https://api.freeapi.app/api/v1/users/register",
       payload: JSON.stringify(payload),
     });
 
-    if (response !== null) {
-      console.log({ response });
+    const response: {
+      statusCode: number;
+      data: unknown;
+      message: string;
+      success: boolean;
+    } = await res?.json();
+
+    if (response === null) {
+      return generateToastMesage({
+        icon: "error",
+        title: "Error",
+        message: "Error registering user",
+      });
+    }
+
+    if (!response.success || response.statusCode >= 400) {
+      return generateToastMesage({
+        icon: "error",
+        title: "Error",
+        message: response.message,
+      });
+    }
+
+    if (
+      response.success &&
+      response.statusCode >= 200 &&
+      response.statusCode < 300
+    ) {
+      return generateToastMesage({
+        icon: "error",
+        title: "Error",
+        message: "Error registering user",
+      });
     }
   };
 
@@ -47,6 +80,8 @@ const Register = () => {
           <input
             type="text"
             placeholder="pank1"
+            minLength={5}
+            required
             className={inputClass}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -59,6 +94,7 @@ const Register = () => {
             type="email"
             placeholder="pank@test.com"
             className={inputClass}
+            required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -70,6 +106,7 @@ const Register = () => {
             type="password"
             placeholder="********"
             className={inputClass}
+            minLength={5}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
