@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Link, Router } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { apiPostRequest } from "../utils/api-calls";
-import Swal from "sweetalert2";
 import { generateToastMesage } from "../utils/toast-message";
 
 const inputClass =
@@ -17,6 +16,7 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<Role>("USER");
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -56,11 +56,14 @@ const Register = () => {
       response.statusCode >= 200 &&
       response.statusCode < 300
     ) {
-      return generateToastMesage({
-        icon: "error",
-        title: "Error",
-        message: "Error registering user",
+      generateToastMesage({
+        icon: "success",
+        title: "Success",
+        message: response.message,
       });
+
+      navigate("/login");
+      return;
     }
   };
 
