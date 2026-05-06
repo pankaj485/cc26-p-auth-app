@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { apiPostRequest } from "../utils/api-calls";
 
 const inputClass =
   "w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent";
@@ -6,41 +8,91 @@ const inputClass =
 const labelClass = "text-sm font-medium text-neutral-600";
 
 const Register = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const handleSubmit = async (e: React.SyntheticEvent) => {
+    e.preventDefault();
+
+    const payload = { name, email, password, confirmPassword };
+
+    const response = await apiPostRequest({
+      URL: "https://api.freeapi.app/api/v1/users/register",
+      payload: JSON.stringify(payload),
+    });
+
+    if (response !== null) {
+      console.log({ response });
+    }
+  };
+
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="mb-2">Create account</h1>
-      <p className="text-neutral-400 text-sm mb-8">
+      <h1 className="mb-2 text-2xl">Create account</h1>
+      <p className="text-neutral-500 text-sm mb-8">
         Sign up to get started today.
       </p>
-      <form className="bg-white rounded-xl shadow-sm border border-neutral-200 p-8 flex flex-col gap-5">
+
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white rounded-lg shadow-sm border border-neutral-200 p-6 flex flex-col gap-5"
+      >
         <div className="flex flex-col gap-1.5">
           <label className={labelClass}>Full name</label>
-          <input type="text" placeholder="John Doe" className={inputClass} />
+          <input
+            type="text"
+            placeholder="John Doe"
+            className={inputClass}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
+
         <div className="flex flex-col gap-1.5">
           <label className={labelClass}>Email</label>
           <input
             type="email"
             placeholder="john@example.com"
             className={inputClass}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
+
         <div className="flex flex-col gap-1.5">
           <label className={labelClass}>Password</label>
-          <input type="password" placeholder="••••••••" className={inputClass} />
+          <input
+            type="password"
+            placeholder="*********"
+            className={inputClass}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
+
         <div className="flex flex-col gap-1.5">
           <label className={labelClass}>Confirm password</label>
-          <input type="password" placeholder="••••••••" className={inputClass} />
+          <input
+            type="password"
+            placeholder="*********"
+            className={inputClass}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
         </div>
+
         <button
           type="submit"
           className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-2 rounded-lg transition-colors text-sm"
         >
           Create account
         </button>
+
         <p className="text-sm text-center text-neutral-400">
-          Already have an account?{" "}
+          <span>Already have an account?</span>
+
           <Link to="/login" className="text-primary font-medium">
             Login
           </Link>
